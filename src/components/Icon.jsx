@@ -1,4 +1,18 @@
 const paths = {
+  box: (
+    <>
+      <path d="m12 3 9 5v8l-9 5-9-5V8Zm-9 5 9 5 9-5M12 13v8M7.5 5.5l9 5" />
+    </>
+  ),
+  activity: <path d="M2 12h5l3-8 4 16 3-8h5" />,
+  users: (
+    <>
+      <path d="M3 21v-3a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v3m2-9a4 4 0 0 1 4 4v5" />
+      <circle cx="9" cy="6" r="4" />
+      <path d="M17 2a4 4 0 0 1 0 8" />
+    </>
+  ),
+
   monitor: (
     <>
       <rect x="2" y="3" width="20" height="14" rx="2" />

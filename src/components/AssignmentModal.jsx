@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthState";
+import { isAdmin } from "../utils/admin";
 import { useLabs } from "../context/LabsState";
 import { validateAssignment, validateRelease } from "../utils/domain";
 import Modal from "./Modal";
@@ -9,6 +11,8 @@ export default function AssignmentModal({
   computer = null,
   assignment = null,
   onClose,
+  forced = false,
+  onSuccess = () => {},
 }) {
   const { assign, release, refresh } = useLabs(),
     navigate = useNavigate(),
@@ -18,6 +22,7 @@ export default function AssignmentModal({
     [description, setDescription] = useState(""),
     [busy, setBusy] = useState(false),
     [error, setError] = useState("");
+  const { syncUser } = useAuth();
   const releasing = Boolean(assignment),
     formId = "equipment-form";
   async function handleSubmit(e) {
@@ -33,9 +38,17 @@ export default function AssignmentModal({
     setBusy(true);
     setError("");
     try {
+      if (forced && !isAdmin(await syncUser()))
+        throw new Error(
+          "Acceso restringido. Esta acción requiere una cuenta ADMIN.",
+        );
       if (releasing) await release(assignment.assignmentId, fault, description);
       else await assign(computer.id, materia, hours);
       onClose();
+      if (forced) {
+        onSuccess();
+        return;
+      }
       navigate("/mi-sesion", {
         replace: true,
         state: {
@@ -53,7 +66,13 @@ export default function AssignmentModal({
   }
   return (
     <Modal
-      title={releasing ? "Liberar equipo" : "Asignar estación"}
+      title={
+        forced
+          ? "Liberar equipo de un usuario"
+          : releasing
+            ? "Liberar equipo"
+            : "Asignar estación"
+      }
       onClose={onClose}
       busy={busy}
       formId={formId}
@@ -83,6 +102,12 @@ export default function AssignmentModal({
           </div>
         </div>
         <Alert>{error}</Alert>
+        {forced && (
+          <div className="notice">
+            Finalizarás la sesión de <strong>{assignment.usuario}</strong> en{" "}
+            {assignment.pc}. Confirma que el equipo ya no está en uso.
+          </div>
+        )}
         {releasing ? (
           <>
             <p className="muted" style={{ marginBottom: 20 }}>

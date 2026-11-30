@@ -4,6 +4,7 @@ import { useAuth } from "../context/AuthState";
 import { initials } from "../utils/domain";
 import Icon from "./Icon";
 import Modal from "./Modal";
+import { isAdmin } from "../utils/admin";
 export default function Shell() {
   const { session, logout } = useAuth(),
     [menuPath, setMenuPath] = useState(null),
@@ -118,6 +119,27 @@ export default function Shell() {
             <Icon name="clock" />
             Mi sesión activa
           </NavLink>
+          {isAdmin(session.user) && (
+            <>
+              <div className="nav-section admin-heading">Administración</div>
+              {[
+                ["/admin/computadoras", "monitor", "Computadoras"],
+                ["/admin/perifericos", "box", "Equipo periférico"],
+                ["/admin/asignaciones", "activity", "Asignaciones"],
+                ["/admin/usuarios", "users", "Usuarios"],
+              ].map(([path, icon, label]) => (
+                <NavLink
+                  key={path}
+                  className="nav-item"
+                  to={path}
+                  onClick={() => setMenu(false)}
+                >
+                  <Icon name={icon} />
+                  {label}
+                </NavLink>
+              ))}
+            </>
+          )}
         </nav>
         <div className="sidebar-footer">
           <button
