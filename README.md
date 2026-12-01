@@ -2,7 +2,7 @@
 
 Proyecto C · equipo-c2 · IDGS, Universidad Tecnológica El Retoño.
 
-## Avance del 30 de noviembre de 2026
+## Entrega final del 2 de diciembre de 2026
 
 Módulo Auth y vistas de usuario: Login, Registro con matrícula, laboratorio y disponibilidad de PCs (C1), asignación por materia y horas (C2), sesión propia y liberación con reporte de falla opcional (C3). Las pantallas siguen el diseño CampusLab aprobado. Los datos se obtienen de la API del docente.
 
@@ -35,7 +35,7 @@ Las pruebas contra la API generan registros reales de asignación. Usar una PC d
 
 `src/components`, `src/context`, `src/services`, `src/config` y `src/utils` separan presentación, estado y HTTP. Se usan formularios controlados, indicadores de carga, validación y bloqueo de doble envío.
 
-Rama de este avance: `feature/admin-roles`, que conserva el módulo Auth del avance anterior. Integración mediante Pull Request hacia `develop`; `main` se reserva para la versión final. Ver `docs/GITFLOW.md`.
+La entrega final se prepara en `feature/entrega-final`, se integra mediante Pull Request a `develop` y se publica en `main`. Se conserva el historial de Auth y del panel ADMIN. Ver `docs/GITFLOW.md`.
 
 ## Ejecutar en Windows
 
@@ -53,7 +53,11 @@ npm run build
 npm run preview
 ```
 
-El despliegue público y sus reescrituras SPA se prepararán en el hito final. El servidor de desarrollo ya permite recargar directamente las rutas.
+La configuración productiva está en `netlify.toml`: Node 24, `npm run build` y directorio `dist`. `public/_redirects` permite abrir o recargar rutas de React Router directamente.
+
+Destino de producción en Netlify: https://campuslab-c2-pherchoo.netlify.app
+
+Para publicar una nueva versión desde Windows: `npm ci`, `npm run build` y `npx netlify-cli deploy --prod --dir dist --no-build`. Primero iniciar sesión y vincular el sitio con `npx netlify-cli link`. `.netlify/` está excluido de Git. Las variables VITE se incorporan al bundle durante la compilación; cambiarlas requiere compilar de nuevo.
 
 ## Verificación del panel ADMIN
 
@@ -61,7 +65,5 @@ El despliegue público y sus reescrituras SPA se prepararán en el hito final. E
 - Pruebas contra la API: USER bloqueado para consultar usuarios, registrar equipos y cambiar roles; JWT inválido devuelve 401; cambio de rol aplicado y token anterior sin permisos tras bajar a USER.
 - Las interfaces Web y Expo para navegador bloquean rutas ADMIN para USER. Se probaron las liberaciones forzadas con sesiones temporales de una cuenta de validación y el retorno al Login ante una sesión inválida.
 - No se añadieron computadoras ni periféricos de prueba a la API. Los formularios se probaron con validaciones y conflictos reales de inventario/serie duplicados. La cuenta temporal y sus sesiones se restauraron al terminar.
-
-La validación móvil visual y funcional se realizó en Expo para navegador y se exportó el bundle Android. Falta comprobar la app en un dispositivo físico con Expo Go. La exportación no genera un APK.
 
 El panel izquierdo del Login utiliza el azul principal del menú (`#6D8196`).
