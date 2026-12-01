@@ -14,6 +14,22 @@ import Laboratories from "./pages/Laboratories";
 import MySession from "./pages/MySession";
 import Shell from "./components/Shell";
 import { Loading, Alert } from "./components/Feedback";
+import { AdminProvider } from "./context/AdminContext";
+import { isAdmin } from "./utils/admin";
+import Restricted from "./components/Restricted";
+import AdminInventory from "./pages/AdminInventory";
+import AdminAssignments from "./pages/AdminAssignments";
+import AdminUsers from "./pages/AdminUsers";
+function AdminGuard() {
+  const { session } = useAuth();
+  return isAdmin(session.user) ? (
+    <AdminProvider>
+      <Outlet />
+    </AdminProvider>
+  ) : (
+    <Restricted />
+  );
+}
 function Guard({ guest = false }) {
   const { session, status, error, restore, logout } = useAuth();
   if (status === "loading") return <Loading />;
@@ -68,6 +84,21 @@ export default function App() {
           <Route element={<Guard />}>
             <Route path="/laboratorios" element={<Laboratories />} />
             <Route path="/mi-sesion" element={<MySession />} />
+            <Route element={<AdminGuard />}>
+              <Route
+                path="/admin/computadoras"
+                element={<AdminInventory key="computers" />}
+              />
+              <Route
+                path="/admin/perifericos"
+                element={<AdminInventory key="equipment" equipment />}
+              />
+              <Route
+                path="/admin/asignaciones"
+                element={<AdminAssignments />}
+              />
+              <Route path="/admin/usuarios" element={<AdminUsers />} />
+            </Route>
             <Route path="*" element={<Missing />} />
           </Route>
           <Route path="/" element={<Navigate to="/laboratorios" replace />} />
