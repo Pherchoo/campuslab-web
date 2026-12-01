@@ -30,3 +30,6 @@ dist-ssr
 
 # Exportacion local de verificacion
 dist-check/
+
+# Estado local del despliegue en Netlify
+.netlify/
