@@ -55,7 +55,7 @@ npm run preview
 
 La configuración productiva está en `netlify.toml`: Node 24, `npm run build` y directorio `dist`. `public/_redirects` permite abrir o recargar rutas de React Router directamente.
 
-Sitio de producción: https://campuslab-c2-pherchoo.netlify.app
+Destino de producción en Netlify: https://campuslab-c2-pherchoo.netlify.app
 
 Para publicar una nueva versión desde Windows: `npm ci`, `npm run build` y `npx netlify-cli deploy --prod --dir dist --no-build`. Primero iniciar sesión y vincular el sitio con `npx netlify-cli link`. `.netlify/` está excluido de Git. Las variables VITE se incorporan al bundle durante la compilación; cambiarlas requiere compilar de nuevo.
 
